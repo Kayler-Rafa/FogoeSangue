@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sangue &amp; Fogo — Livro de Regras</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=IM+Fell+English:ital@0;1&display=swap');
+:root{
+  --r:#8B0000;--rc:#A52828;--g:#B8860B;--gc:#DAA520;
+  --bg:#0D0D0D;--tx:#1A1A1A;--pg:#F5E6C8;--pgd:#E8D5A3;
+  --pgb:#C8A96E;--wh:#FDFAF4;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Crimson Text',Georgia,serif;background:var(--bg);color:var(--tx);line-height:1.65;}
+.livro{max-width:940px;margin:0 auto;background:var(--wh);}
+
+/* NAV */
+.nav{position:fixed;left:0;top:0;width:200px;height:100vh;background:#111;border-right:1px solid var(--g);overflow-y:auto;z-index:200;padding:1.2rem 0;display:none;scrollbar-width:thin;scrollbar-color:var(--g) #111;}
+@media(min-width:1180px){.nav{display:block;}.livro{margin-left:200px;}}
+.nav-titulo{font-family:'Cinzel',serif;font-size:.65rem;font-weight:700;color:var(--g);letter-spacing:.25em;text-transform:uppercase;padding:.8rem 1rem;border-bottom:1px solid rgba(184,134,11,.25);}
+.nav a{display:block;padding:.32rem 1rem;font-family:'Crimson Text',serif;font-size:.82rem;color:rgba(245,230,200,.65);text-decoration:none;border-left:2px solid transparent;transition:all .18s;}
+.nav a:hover{color:var(--gc);border-left-color:var(--r);background:rgba(139,0,0,.08);}
+
+/* CAPA */
+.capa{background:#111;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;position:relative;overflow:hidden;page-break-after:always;}
+.capa::before{content:'';position:absolute;inset:18px;border:2px solid var(--g);pointer-events:none;}
+.capa::after{content:'';position:absolute;inset:25px;border:1px solid rgba(184,134,11,.3);pointer-events:none;}
+.capa svg{width:190px;height:115px;margin-bottom:1.8rem;filter:drop-shadow(0 0 20px rgba(139,0,0,.7));}
+.capa-title{font-family:'Cinzel',serif;font-size:clamp(4rem,11vw,7rem);font-weight:900;color:var(--r);letter-spacing:.07em;line-height:1;text-shadow:0 0 40px rgba(139,0,0,.5),2px 2px 0 #000;text-align:center;}
+.capa-e{font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--gc);text-align:center;margin:.3rem 0;}
+.capa-line{width:50%;height:2px;background:linear-gradient(90deg,transparent,var(--g),transparent);margin:1.5rem auto;}
+.capa-sub{font-family:'IM Fell English',serif;font-size:1.15rem;color:var(--gc);font-style:italic;text-align:center;}
+.capa-cit{font-family:'IM Fell English',serif;font-size:1rem;color:rgba(245,230,200,.65);font-style:italic;text-align:center;margin:1.2rem 0 1.8rem;max-width:420px;}
+.capa-vol{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;color:var(--gc);letter-spacing:.18em;text-align:center;padding:.55rem 2rem;border:1px solid var(--g);}
+
+/* SUMÁRIO */
+.sumario{padding:3.5rem 3.2rem;border-bottom:1px solid var(--pgb);}
+.sum-titulo{font-family:'Cinzel',serif;font-size:2.3rem;font-weight:700;color:var(--r);text-align:center;}
+.sum-line{width:160px;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);margin:.8rem auto 2.2rem;}
+.sum-ul{list-style:none;}
+.sum-li{display:flex;align-items:baseline;padding:.36rem 0;border-bottom:1px dotted var(--pgb);}
+.sum-cap{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;color:var(--g);min-width:90px;}
+.sum-nome{flex:1;color:var(--tx);text-decoration:none;font-size:1.02rem;transition:color .18s;}
+.sum-li:hover .sum-nome{color:var(--r);}
+.sum-pts{flex:1;border-bottom:1px dotted var(--pgb);margin:0 .5rem;height:.7em;}
+
+/* PÁGINAS */
+.pag{padding:2.8rem 3.2rem;border-bottom:1px solid var(--pgb);position:relative;}
+.pag::before{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(180deg,var(--r),transparent);}
+
+/* CABEÇALHOS */
+.cap-header{text-align:center;padding:2.6rem 0 1.8rem;border-bottom:1px solid var(--pgb);margin-bottom:2rem;}
+.cap-num{font-family:'Cinzel',serif;font-size:.76rem;font-weight:700;color:var(--g);letter-spacing:.28em;text-transform:uppercase;display:block;margin-bottom:.4rem;}
+.cap-tit{font-family:'Cinzel',serif;font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:700;color:var(--r);line-height:1.1;}
+.cap-orn{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.9rem;color:var(--g);}
+.cap-orn::before,.cap-orn::after{content:'';flex:1;max-width:90px;height:1px;background:var(--g);}
+.sec{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:600;color:var(--r);margin:1.8rem 0 .65rem;padding-bottom:.32rem;border-bottom:1px solid var(--pgb);}
+.sub{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;color:var(--g);margin:1.3rem 0 .45rem;}
+.subsub{font-family:'Crimson Text',serif;font-size:1rem;font-weight:600;font-style:italic;color:var(--tx);margin:1rem 0 .35rem;}
+
+/* TEXTO */
+p{margin-bottom:.75rem;font-size:1.04rem;line-height:1.68;text-align:justify;}
+.cit{font-family:'IM Fell English',serif;font-style:italic;font-size:1.08rem;color:#555;text-align:center;padding:.85rem 2.5rem;border-left:3px solid var(--r);border-right:3px solid var(--r);background:rgba(245,230,200,.3);margin:1.3rem 0;}
+b,strong{color:var(--rc);}
+em{color:#555;}
+
+/* CAIXAS */
+.box{background:var(--pg);border:1px solid var(--pgb);border-top:4px solid var(--r);padding:1.1rem 1.4rem;margin:1.2rem 0;}
+.box-t{font-family:'Cinzel',serif;font-size:.8rem;font-weight:700;color:var(--r);letter-spacing:.13em;text-transform:uppercase;margin-bottom:.6rem;}
+.box p{font-size:.96rem;margin-bottom:.42rem;}
+.box p:last-child{margin-bottom:0;}
+.box-g{background:rgba(184,134,11,.06);border:1px solid rgba(184,134,11,.28);border-left:4px solid var(--g);padding:.85rem 1.2rem;margin:.9rem 0;}
+.box-r{background:rgba(139,0,0,.04);border:1px solid rgba(139,0,0,.17);border-left:4px solid var(--r);padding:.85rem 1.2rem;margin:.9rem 0;}
+
+/* TABELAS */
+.tw{overflow-x:auto;margin:1.1rem 0;}
+table{width:100%;border-collapse:collapse;font-size:.93rem;}
+thead tr{background:var(--r);color:var(--pg);}
+thead th{font-family:'Cinzel',serif;font-size:.73rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.62rem .82rem;text-align:left;}
+tbody tr:nth-child(even){background:var(--pg);}
+tbody tr:nth-child(odd){background:var(--wh);}
+tbody tr:hover{background:rgba(184,134,11,.1);}
+tbody td{padding:.48rem .82rem;border-bottom:1px solid var(--pgb);line-height:1.4;font-size:.93rem;}
+tbody td:first-child{font-weight:600;color:var(--rc);}
+
+/* LISTAS */
+ul.li,ol.li{margin:.4rem 0 .9rem 1.1rem;}
+ul.li li,ol.li li{margin-bottom:.38rem;font-size:1.01rem;line-height:1.5;}
+ul.li li::marker{color:var(--r);}
+
+/* CARDS CASA */
+.casa{border:1px solid var(--pgb);border-top:4px solid var(--r);background:var(--wh);padding:1.2rem;margin:1rem 0;}
+.casa-nome{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;color:var(--r);margin-bottom:.22rem;}
+.casa-lema{font-family:'IM Fell English',serif;font-style:italic;font-size:.88rem;color:var(--g);margin-bottom:.65rem;}
+.casa-g{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.65rem;}
+.tag{display:inline-block;background:var(--r);color:var(--pg);font-family:'Cinzel',serif;font-size:.6rem;font-weight:700;letter-spacing:.08em;padding:.17rem .52rem;margin-right:.32rem;margin-bottom:.28rem;text-transform:uppercase;}
+.hbox{background:rgba(139,0,0,.05);border-left:3px solid var(--r);padding:.62rem .9rem;margin-top:.62rem;font-size:.93rem;}
+.fbox{background:rgba(184,134,11,.05);border-left:3px solid var(--g);padding:.62rem .9rem;margin-top:.42rem;font-size:.9rem;}
+
+/* CARDS ARQUÉTIPO */
+.arq{border:1px solid var(--pgb);border-left:5px solid var(--r);padding:1.1rem;margin:.85rem 0;background:var(--wh);}
+.arq-n{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--r);margin-bottom:.22rem;}
+.arq-d{font-style:italic;color:#666;font-size:.92rem;margin-bottom:.65rem;}
+.arq-g{display:grid;grid-template-columns:1fr 1fr;gap:.52rem;font-size:.9rem;}
+
+/* SEPARADOR */
+.sep{display:flex;align-items:center;gap:.8rem;margin:1.8rem 0;color:var(--g);font-size:1rem;}
+.sep::before,.sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);}
+
+/* PRINT */
+@media print{
+  .nav{display:none!important;}
+  .livro{margin-left:0!important;max-width:100%;}
+  body{background:white;}
+  .pag{page-break-inside:avoid;}
+  .cap-header{page-break-before:always;}
+  .capa{page-break-after:always;min-height:0;padding:4rem;}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-titulo">Sangue &amp; Fogo</div>
+  <a href="#sum">Sumário</a>
+  <a href="#intro">Introdução</a>
+  <a href="#c1">Cap. 1 — Sistema Básico</a>
+  <a href="#c2">Cap. 2 — Criação de PJ</a>
+  <a href="#c3">Cap. 3 — Casas e Origens</a>
+  <a href="#c4">Cap. 4 — Arquétipos</a>
+  <a href="#c5">Cap. 5 — Atributos e Perícias</a>
+  <a href="#c6">Cap. 6 — Equipamentos</a>
+  <a href="#c7">Cap. 7 — Combate</a>
+  <a href="#c8">Cap. 8 — Intriga e Política</a>
+  <a href="#c9">Cap. 9 — Magia</a>
+  <a href="#c10">Cap. 10 — Dragões</a>
+  <a href="#c11">Cap. 11 — Evolução</a>
+  <a href="#ficha">Ficha de Personagem</a>
+  <a href="#ref">Referência Rápida</a>
+</nav>
+<div class="livro">
+
+<!-- CAPA -->
+<div class="capa">
+  <svg viewBox="0 0 190 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M95 62 L16 16 L50 68Z" fill="#8B0000" stroke="#B8860B" stroke-width="1.4"/>
+    <path d="M95 62 L6 44 L44 78Z" fill="#6B0000" stroke="#B8860B" stroke-width=".9"/>
+    <path d="M95 62 L174 16 L140 68Z" fill="#8B0000" stroke="#B8860B" stroke-width="1.4"/>
+    <path d="M95 62 L184 44 L146 78Z" fill="#6B0000" stroke="#B8860B" stroke-width=".9"/>
+    <ellipse cx="95" cy="67" rx="16" ry="11" fill="#8B0000" stroke="#B8860B" stroke-width="1.4"/>
+    <line x1="84" y1="60" x2="73" y2="43" stroke="#8B0000" stroke-width="3.8"/>
+    <line x1="95" y1="56" x2="95" y2="36" stroke="#8B0000" stroke-width="3.8"/>
+    <line x1="106" y1="60" x2="117" y2="43" stroke="#8B0000" stroke-width="3.8"/>
+    <ellipse cx="71" cy="38" rx="8.5" ry="6.5" fill="#B8860B" stroke="#DAA520"/>
+    <ellipse cx="95" cy="31" rx="8.5" ry="6.5" fill="#B8860B" stroke="#DAA520"/>
+    <ellipse cx="119" cy="38" rx="8.5" ry="6.5" fill="#B8860B" stroke="#DAA520"/>
+    <path d="M65 34 Q60 26 55 23 Q63 26 67 31" fill="#DAA520" opacity=".9"/>
+    <path d="M89 26 Q85 18 80 15 Q89 19 93 25" fill="#DAA520" opacity=".9"/>
+    <path d="M125 34 Q130 26 135 23 Q127 26 123 31" fill="#DAA520" opacity=".9"/>
+    <path d="M107 75 Q134 88 148 83 Q139 93 124 86 Q113 86 107 75Z" fill="#6B0000" stroke="#B8860B"/>
+    <circle cx="68" cy="37" r="1.8" fill="#DAA520"/><circle cx="92" cy="30" r="1.8" fill="#DAA520"/><circle cx="122" cy="37" r="1.8" fill="#DAA520"/>
+  </svg>
+  <div class="capa-title">SANGUE</div>
+  <div class="capa-e">&amp;</div>
+  <div class="capa-title">FOGO</div>
+  <div class="capa-line"></div>
+  <div class="capa-sub">Um RPG nas Terras do Gelo e do Fogo</div>
+  <div class="capa-cit">"Quando você joga o jogo dos tronos,<br>você vence ou morre."<br><small>— Cersei Lannister</small></div>
+  <div class="capa-vol">LIVRO DE REGRAS — VOLUME I</div>
+</div>
+
+<!-- SUMÁRIO -->
+<div class="sumario" id="sum">
+  <div class="sum-titulo">Sumário</div>
+  <div class="sum-line"></div>
+  <ul class="sum-ul">
+    <li class="sum-li"><span class="sum-cap">Introdução</span><a class="sum-nome" href="#intro">Bem-vindo a Westeros</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 1</span><a class="sum-nome" href="#c1">O Sistema Básico</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 2</span><a class="sum-nome" href="#c2">Criação de Personagem</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 3</span><a class="sum-nome" href="#c3">Casas e Origens</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 4</span><a class="sum-nome" href="#c4">Arquétipos</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 5</span><a class="sum-nome" href="#c5">Atributos e Perícias</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 6</span><a class="sum-nome" href="#c6">Equipamentos e Armas</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 7</span><a class="sum-nome" href="#c7">Combate</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 8</span><a class="sum-nome" href="#c8">Intriga e Política</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 9</span><a class="sum-nome" href="#c9">Magia e o Sobrenatural</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 10</span><a class="sum-nome" href="#c10">Dragões</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Capítulo 11</span><a class="sum-nome" href="#c11">Evolução e Experiência</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Apêndice A</span><a class="sum-nome" href="#ficha">Ficha de Personagem Interativa</a><span class="sum-pts"></span></li>
+    <li class="sum-li"><span class="sum-cap">Apêndice B</span><a class="sum-nome" href="#ref">Referência Rápida</a><span class="sum-pts"></span></li>
+  </ul>
+</div>
+
+<!-- INTRODUÇÃO -->
+<div class="pag" id="intro">
+  <div class="cap-header">
+    <span class="cap-num">Introdução</span>
+    <h1 class="cap-tit">Bem-vindo a Westeros</h1>
+    <div class="cap-orn">&#9670;</div>
+  </div>
+  <p>"O inverno está chegando." Estas palavras assombram os Sete Reinos há gerações. Em Westeros, dragões voam pelos céus, lobos gigantes vagam pelo Norte e gigantes de gelo despertam além da Muralha. Aqui, a honra pode custar a cabeça, e o sangue de reis é tão vermelho quanto o de qualquer outro homem.</p>
+  <p><strong>Sangue &amp; Fogo</strong> é um jogo de RPG de mesa ambientado no universo de George R.R. Martin, expandido por <em>Game of Thrones</em> e <em>House of the Dragon</em>. Um jogador assume o papel de <strong>Narrador</strong> (Mestre dos Jogos) e conduz a história, enquanto os demais interpretam personagens que vivem, amam, lutam e morrem nos Sete Reinos.</p>
+  <div class="box"><div class="box-t">O Que Você Precisa</div>
+    <p><strong>Dados:</strong> Pelo menos 5d6 por jogador + d4, d8, d10, d12, d20.</p>
+    <p><strong>Materiais:</strong> Fichas de personagem (Apêndice A), papel, lápis.</p>
+    <p><strong>Pessoas:</strong> 1 Narrador (Mestre dos Jogos) e de 3 a 6 jogadores.</p>
+    <p><strong>Tempo:</strong> Sessões de 3–4 horas. Campanhas de muitos meses.</p>
+  </div>
+  <h2 class="sec">Os Três Pilares</h2>
+  <p><strong>1. A Casa É Sagrada.</strong> Cada personagem pertence a uma casa nobre ou serve a uma. Decisões individuais ecoam pela família inteira.</p>
+  <p><strong>2. Combate É Mortal.</strong> Mesmo um cavaleiro lendário pode morrer com uma flecha bem colocada. O combate é rápido e sempre arriscado.</p>
+  <p><strong>3. Palavras São Armas.</strong> O sistema tem mecânicas robustas para conspirações, diplomacia e intriga. A língua de uma rainha pode ser mais letal que qualquer espada.</p>
+</div>
+
+<!-- CAP 1 -->
+<div class="pag" id="c1">
+  <div class="cap-header">
+    <span class="cap-num">Capítulo 1</span>
+    <h1 class="cap-tit">O Sistema Básico</h1>
+    <div class="cap-orn">&#9670;</div>
+  </div>
+  <div class="cit">"Um homem deve conhecer os seus limites."<br><em>— Tywin Lannister</em></div>
+  <h2 class="sec">A Mecânica Central — Sistema d6</h2>
+  <p>Sempre que seu personagem tentar algo com resultado incerto, role um conjunto de <strong>dados de seis lados (d6)</strong>. O número de dados é igual ao <strong>Atributo + Perícia</strong> relevante. Cada dado que mostrar <strong>4, 5 ou 6</strong> é um <strong>Sucesso</strong>. O Narrador define a Dificuldade — quantos sucessos são necessários:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Dificuldade</th><th>Sucessos Necessários</th><th>Exemplo</th></tr></thead>
+    <tbody>
+      <tr><td>Trivial</td><td>1</td><td>Cavalgar em terreno plano</td></tr>
+      <tr><td>Fácil</td><td>2</td><td>Cortar corda com adaga</td></tr>
+      <tr><td>Média</td><td>3</td><td>Persuadir um soldado leal</td></tr>
+      <tr><td>Difícil</td><td>4</td><td>Escalar uma muralha alta</td></tr>
+      <tr><td>Heroica</td><td>5</td><td>Derrotar cavaleiro em duelo</td></tr>
+      <tr><td>Lendária</td><td>6</td><td>Domar um dragão selvagem</td></tr>
+      <tr><td>Impossível</td><td>7+</td><td>Fazer um Targaryen recuar</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub">Triunfo e Calamidade</h3>
+  <p><strong>Triunfo:</strong> 3 ou mais <strong>6s</strong> numa rolagem = efeito espetacular além do esperado. O Narrador descreve um benefício extra.</p>
+  <p><strong>Calamidade:</strong> Zero sucessos E maioria de <strong>1s</strong> = algo dá terrivelmente errado — a espada quebra, você ofende um lorde, ou tropeça no pior momento.</p>
+  <div class="box"><div class="box-t">Exemplo de Rolagem</div>
+    <p><em>Ser Daven (Força 4, Combate/Espada 3) ataca um soldado → rola <strong>7 dados</strong>. Resultados: 6,5,3,6,2,4,1 → <strong>4 sucessos</strong>. Dificuldade era 3 → Margem de Sucesso (MS) = 1.</em></p>
+  </div>
+  <h3 class="sub">Pontos de Destino (PD)</h3>
+  <p>Todo personagem tem <strong>3 PD por sessão</strong>. Representam sorte, influência narrativa e vontade dos deuses. Gaste-os para:</p>
+  <ul class="li">
+    <li><strong>Re-rolar (1 PD):</strong> Role novamente todos os dados que não foram sucessos.</li>
+    <li><strong>+2 Dados (1 PD):</strong> Adicione dados extras antes de uma rolagem.</li>
+    <li><strong>Resistir à Morte (2 PD):</strong> Sobreviva de forma narrativa ao falecer.</li>
+    <li><strong>Habilidade da Casa (1 PD):</strong> Ative a habilidade especial da sua casa.</li>
+    <li><strong>Influenciar Narrativa (1 PD):</strong> Sugira um detalhe na cena (sujeito ao Narrador).</li>
+  </ul>
+  <p><strong>Recuperando PD:</strong> Ganhe 1 PD ao interpretar bem um Laço ou Defeito, tomar decisão dramática que afeta a casa, ou cumprir um Juramento difícil.</p>
+  <h3 class="sub">Testes Resistidos</h3>
+  <p>Ambos os personagens rolam seus dados. Quem obtiver mais sucessos vence. Empate: vence quem tiver mais 6s. Empate total: ambos atingem objetivos parcialmente.</p>
+  <h3 class="sub">Cooperação</h3>
+  <p>O líder rola normalmente. Cada ajudante acrescenta <strong>1 dado</strong> (máximo +3). Para ajudar, precisa ter pelo menos 1 ponto na perícia relevante.</p>
+</div>
+
+<!-- CAP 2 -->
+<div class="pag" id="c2">
+  <div class="cap-header">
+    <span class="cap-num">Capítulo 2</span>
+    <h1 class="cap-tit">Criação de Personagem</h1>
+    <div class="cap-orn">&#9670;</div>
+  </div>
+  <div class="cit">"Um leão não se preocupa com a opinião de ovelhas."<br><em>— Tywin Lannister</em></div>
+  <div class="tw"><table>
+    <thead><tr><th>Passo</th><th>Ação</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Escolha sua Casa Nobre ou Origem</td></tr>
+      <tr><td>2</td><td>Defina seu Status Social (1–7)</td></tr>
+      <tr><td>3</td><td>Escolha um Arquétipo</td></tr>
+      <tr><td>4</td><td>Distribua os Atributos — 14 pontos livres, máx. 5 por atributo</td></tr>
+      <tr><td>5</td><td>Distribua as Perícias — 15 pontos livres, máx. 4 por perícia na criação</td></tr>
+      <tr><td>6</td><td>Selecione 2 Talentos e até 2 Defeitos (opcionais)</td></tr>
+      <tr><td>7</td><td>Escolha Equipamentos Iniciais</td></tr>
+      <tr><td>8</td><td>Crie Laços, Juramentos e História</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Os Seis Atributos</h2>
+  <p>Começe com <strong>1 em cada atributo</strong> e distribua <strong>14 pontos extras</strong> (máximo 5 em qualquer atributo na criação; 6 é lendário, indisponível inicialmente).</p>
+  <div class="tw"><table>
+    <thead><tr><th>Atributo</th><th>Uso</th><th>Referências (valor aprox.)</th></tr></thead>
+    <tbody>
+      <tr><td>Força</td><td>Poder físico, dano corpo-a-corpo</td><td>Robert Baratheon 5, A Montanha 6*</td></tr>
+      <tr><td>Agilidade</td><td>Reflexos, esquiva, equilíbrio</td><td>Arya Stark 5, Oberyn Martell 5</td></tr>
+      <tr><td>Vigor</td><td>Resistência, saúde, ferimentos</td><td>Ned Stark 4, A Montanha 6*</td></tr>
+      <tr><td>Intelecto</td><td>Lógica, estratégia, conhecimento</td><td>Tyrion 5, Cersei 4</td></tr>
+      <tr><td>Astúcia</td><td>Percepção, instinto, manipulação</td><td>Littlefinger 6*, Varys 5</td></tr>
+      <tr><td>Vontade</td><td>Determinação, liderança, resistência mental</td><td>Daenerys 6*, Stannis 5</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Status Social (1–7)</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Status</th><th>Posição</th><th>Recursos Iniciais</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Plebeu humilde / livre</td><td>5–15 Veados de Prata</td></tr>
+      <tr><td>3</td><td>Cavaleiro / pequena nobreza</td><td>25 VP, 1 cavalo</td></tr>
+      <tr><td>4</td><td>Nobreza menor</td><td>1 Dragão de Ouro + 50 VP, armadura</td></tr>
+      <tr><td>5</td><td>Casa nobre estabelecida</td><td>5 DO, cavalo treinado, armas finas</td></tr>
+      <tr><td>6</td><td>Grande Casa</td><td>20 DO, cavalos finos, contatos</td></tr>
+      <tr><td>7</td><td>Realeza</td><td>100+ DO, exércitos, possível dragão</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Ferimentos e Saúde</h2>
+  <p>Não há pontos de vida. Em vez disso, o personagem acumula <strong>Ferimentos</strong> em três categorias:</p>
+  <ul class="li">
+    <li><strong>Leves:</strong> Cortes, hematomas. Espaços = Vigor + 3. Cada um: −1 dado em rolagens físicas.</li>
+    <li><strong>Graves:</strong> Fraturas, ferimentos profundos. Espaços = Vigor. Cada um: −2 dados em todas as rolagens.</li>
+    <li><strong>Mortais:</strong> 3 espaços totais. Ao preencher todos → estado Morrendo. Sem Cura (Dif. 4) em turnos = Vigor, morre.</li>
+  </ul>
+  <p><strong>Recuperação:</strong> Leves — 1 dia de descanso. Graves — 1 a 4 semanas. Mortais — meses, com possíveis sequelas permanentes.</p>
+  <h2 class="sec">Laços e Juramentos</h2>
+  <p>Cada personagem cria pelo menos <strong>3 Laços</strong> — conexões emocionais com pessoas, lugares ou ideias. São a principal fonte de Pontos de Destino. Podem ser positivos (amor, lealdade) ou negativos (rancor, vingança).</p>
+  <p><strong>Juramentos</strong> são compromissos formais. Quebrá-los causa perda de 1 PD máximo permanente e graves consequências narrativas.</p>
+  <div class="box"><div class="box-t">Exemplos de Laços</div>
+    <p>• "Protegerei minha irmã mais nova com minha vida."</p>
+    <p>• "Jurei vingança contra o homem que matou meu pai."</p>
+    <p>• "Nunca abandonarei a Patrulha da Noite enquanto viver."</p>
+    <p>• "Acredito que os Sete Reinos precisam de um rei verdadeiramente justo."</p>
+  </div>
+</div>
+
+<!-- CAP 3 -->
+<div class="pag" id="c3">
+  <div class="cap-header">
+    <span class="cap-num">Capítulo 3</span>
+    <h1 class="cap-tit">Casas e Origens</h1>
+    <div class="cap-orn">&#9670;</div>
+  </div>
+  <div class="cit">"Quando você joga o jogo dos tronos, você vence ou morre."<br><em>— Cersei Lannister</em></div>
+  <p>A escolha da Casa molda a identidade do personagem. Cada uma oferece <strong>bônus de atributo</strong>, <strong>perícias iniciais</strong> e uma <strong>Habilidade da Casa</strong> única ativada com 1 PD.</p>
+
+  <div class="casa"><div class="casa-nome">Casa Targaryen</div><div class="casa-lema">"Fogo e Sangue"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Pedra do Dragão</p><p><strong>Sigilo:</strong> Dragão tricéfalo vermelho em campo negro</p><p><strong>Traços:</strong> Cabelos prateados, olhos violeta</p></div>
+      <div><span class="tag">+1 Vontade</span><span class="tag">+1 Intelecto</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Comando 2, Valiriano 3, Conhecimento/Dragões 2</p></div>
+    </div>
+    <div class="hbox"><strong>Sangue do Dragão:</strong> Resistência ao fogo (dano pela metade). 1×/sessão (1 PD): ative a <em>Presença do Dragão</em> — inimigos com Vontade menor recuam ou ficam abalados (−2 dados por 1 rodada).</div>
+    <div class="fbox"><strong>Loucura Targaryen:</strong> Ao sofrer Calamidade em teste de Vontade sob estresse extremo, role novamente (Dif. 3) ou aja de forma irracional pela próxima cena.</div>
+  </div>
+
+  <div class="casa"><div class="casa-nome">Casa Stark</div><div class="casa-lema">"O Inverno Está Chegando"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Winterfell, o Norte</p><p><strong>Sigilo:</strong> Lobo gigante cinzento em campo branco</p><p><strong>Traços:</strong> Cabelos castanhos, olhos cinzentos, austeros</p></div>
+      <div><span class="tag">+1 Vigor</span><span class="tag">+1 Vontade</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Sobrevivência 3, Combate/Espada 2, Empatia Animal 2</p></div>
+    </div>
+    <div class="hbox"><strong>Sangue do Norte:</strong> Ignora frio extremo; +2 dados em Sobrevivência no Norte. Uma vez na vida, pode vincular-se a um Lobo Gigante. +2 dados contra venenos e doenças comuns.</div>
+    <div class="fbox"><strong>Honra dos Stark:</strong> Quebrar uma palavra dada custa PD permanentes. Ganha 1 PD sempre que mantiver um juramento mesmo quando seria mais fácil quebrá-lo.</div>
+  </div>
+
+  <div class="casa"><div class="casa-nome">Casa Lannister</div><div class="casa-lema">"Ouça-me Rugir"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Rochedo Casterly</p><p><strong>Sigilo:</strong> Leão dourado em campo carmesim</p><p><strong>Traços:</strong> Cabelos dourados, olhos verdes brilhantes</p></div>
+      <div><span class="tag">+1 Astúcia</span><span class="tag">+1 Intelecto</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Persuasão 2, Comércio 3, Etiqueta 2</p></div>
+    </div>
+    <div class="hbox"><strong>Riqueza Dourada:</strong> +10 Dragões de Ouro iniciais. 1×/sessão (1 PD): invoque uma dívida ou suborno — alguém "lembra" que deve algo à sua família. +2 dados em Comércio e Memória Política.</div>
+    <div class="fbox"><strong>"Um Lannister Sempre Paga":</strong> Nunca esquece favor nem ofensa. O Narrador pode invocar uma dívida anterior em momento inoportuno.</div>
+  </div>
+
+  <div class="casa"><div class="casa-nome">Casa Baratheon</div><div class="casa-lema">"Nossa é a Fúria"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Ponta Tempestade</p><p><strong>Sigilo:</strong> Veado coroado em campo dourado</p><p><strong>Traços:</strong> Cabelos negros, olhos azuis, alta estatura</p></div>
+      <div><span class="tag">+2 Força</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Combate/Martelo 3, Comando 2, Resistência 2</p></div>
+    </div>
+    <div class="hbox"><strong>Fúria da Tempestade:</strong> Com Ferimento Grave, ganha +2 dados em ataques corpo-a-corpo (mas −1 dado em testes mentais). Sem penalidades em batalhas sob tempestades.</div>
+    <div class="fbox"><strong>Cólera Baratheon:</strong> Testes de Vontade antes de negociações delicadas; explosões de raiva são documentadas pelo Narrador.</div>
+  </div>
+
+  <div class="casa"><div class="casa-nome">Casa Tyrell</div><div class="casa-lema">"Crescendo Forte"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Jardim de Cima, A Campina</p><p><strong>Sigilo:</strong> Rosa dourada em campo verde</p><p><strong>Traços:</strong> Aparência agradável, modos sofisticados</p></div>
+      <div><span class="tag">+1 Astúcia</span><span class="tag">+1 Vontade</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Etiqueta 3, Persuasão 2, Diplomacia 2</p></div>
+    </div>
+    <div class="hbox"><strong>Mestres da Corte:</strong> +2 dados em qualquer interação social formal. 1×/sessão: revele que "sua família já previu isso" — um aliado aparece em posição surpreendente.</div>
+    <div class="fbox"><strong>Subestimados:</strong> NPCs nobres podem subestimá-los — pode ser vantagem ou desvantagem conforme a cena.</div>
+  </div>
+
+  <div class="casa"><div class="casa-nome">Casa Tully</div><div class="casa-lema">"Família, Dever, Honra"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Corrério, Terras Fluviais</p><p><strong>Sigilo:</strong> Truta saltitante em azul e vermelho</p><p><strong>Traços:</strong> Cabelos ruivos, olhos azuis</p></div>
+      <div><span class="tag">+1 Vontade</span><span class="tag">+1 Vigor</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Diplomacia 3, Combate/Espada 2, Liderança 2</p></div>
+    </div>
+    <div class="hbox"><strong>Família Acima de Tudo:</strong> Quando defende membro da família (ou quem considera família), ganha +3 dados em todas as ações dessa cena.</div>
+    <div class="fbox"><strong>Obrigação Familiar:</strong> Decisões políticas comprometidas por dever familiar — o Narrador pode usar isso como complicação.</div>
+  </div>
+
+  <div class="casa"><div class="casa-nome">Casa Arryn</div><div class="casa-lema">"Tão Alto Quanto a Honra"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Ninho da Águia, o Vale</p><p><strong>Sigilo:</strong> Falcão branco com lua crescente em campo azul</p><p><strong>Traços:</strong> Alta estatura, modos formais e rígidos</p></div>
+      <div><span class="tag">+1 Intelecto</span><span class="tag">+1 Vontade</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Etiqueta 2, Cavalgar 3, Falcoaria 2</p></div>
+    </div>
+    <div class="hbox"><strong>Cavaleiros do Vale:</strong> +2 dados em combate montado. Cavaleiros honrados dão respeito automático ao reconhecer o sigilo Arryn.</div>
+    <div class="fbox"><strong>Arrogância do Vale:</strong> −1 dado em interações com forasteiros de Essos ou Dorne; tendem a desconfiar de quem não conhecem.</div>
+  </div>
+
+  <div class="casa"><div class="casa-nome">Casa Greyjoy</div><div class="casa-lema">"Nós Não Semeamos"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Pyke, Ilhas de Ferro</p><p><strong>Sigilo:</strong> Polvo dourado em campo negro</p><p><strong>Traços:</strong> Pele pálida, expressão dura, olhar frio</p></div>
+      <div><span class="tag">+1 Força</span><span class="tag">+1 Agilidade</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Navegação 3, Combate/Machado 2, Atletismo 2</p></div>
+    </div>
+    <div class="hbox"><strong>Filho de Ferro:</strong> Não afoga em condições normais. +2 dados em batalhas navais. Considera-se o Preço de Ferro: só respeita o que conquista.</div>
+    <div class="fbox"><strong>Reputação de Pilhagem:</strong> Status −1 em contextos continentais. Diplomacia com casas do continente sofre −1 dado.</div>
+  </div>
+
+  <div class="casa"><div class="casa-nome">Casa Martell</div><div class="casa-lema">"Imbatíveis, Indomáveis, Inquebráveis"</div>
+    <div class="casa-g">
+      <div><p><strong>Lar:</strong> Lançaponta, Dorne</p><p><strong>Sigilo:</strong> Sol vermelho transpassado por lança dourada</p><p><strong>Traços:</strong> Pele bronzeada, cabelos negros, olhos escuros</p></div>
+      <div><span class="tag">+1 Agilidade</span><span class="tag">+1 Astúcia</span><p style="margin-top:.5rem"><strong>Perícias:</strong> Combate/Lança 2, Furtividade 2, Veneno 2</p></div>
+    </div>
+    <div class="hbox"><strong>O Sol Não Se Curva:</strong> Imune a calor extremo; sem penalidades em desertos. Conhece um veneno raro à escolha. +1 dado em ataques ardilosos ou de surpresa.</div>
+    <div class="fbox"><strong>Cultura Independente:</strong> −1 dado em Etiqueta fora de Dorne; NPCs do Norte e Vale podem tratá-los com desconfiança.</div>
+  </div>
+
+  <h2 class="sec">Origens Alternativas</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Origem</th><th>Bônus</th><th>Habilidade</th></tr></thead>
+    <tbody>
+      <tr><td>Bastardo</td><td>+1 Astúcia; 1 bônus de Casa; Status máx. 4</td><td>+1 dado em Resistência mental</td></tr>
+      <tr><td>Povo Livre (Selvagem)</td><td>+1 Vigor, +1 Força; Status máx. 2 em Westeros</td><td>Imune a frio extremo; +2 dados em Rastreio</td></tr>
+      <tr><td>Mercador de Essos</td><td>+1 Intelecto, +1 Astúcia; 4 idiomas</td><td>Contatos globais; +2 dados em Comércio</td></tr>
+      <tr><td>Mercenário</td><td>+1 Força, +1 Agilidade; Combate 3</td><td>+2 dados em batalha campal</td></tr>
+      <tr><td>Mestre da Cidadela</td><td>+2 Intelecto; 3 áreas de Conhecimento 2</td><td>Pode tratar Ferimentos Graves; Cura 3</td></tr>
+      <tr><td>Sacerdote / Septão</td><td>+1 Vontade, +1 Astúcia; Religião 3</td><td>Asilo automático em templos</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- CAP 4 -->
+<div class="pag" id="c4">
+  <div class="cap-header">
+    <span class="cap-num">Capítulo 4</span>
+    <h1 class="cap-tit">Arquétipos</h1>
+    <div class="cap-orn">&#9670;</div>
+  </div>
+  <div class="cit">"O conhecimento é uma arma, Jon. Arme-se bem antes de partir para a batalha."<br><em>— Maester Aemon</em></div>
+  <p>Os <strong>Arquétipos</strong> definem a profissão e o papel do personagem. Cada um oferece perícias bônus, um talento especial e equipamento inicial. Multiclasse exige treinamento extenso (Cap. 11).</p>
+
+  <div class="arq"><div class="arq-n">Cavaleiro</div><div class="arq-d">Guerreiro juramentado, com armadura, montaria e código de honra.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Combate (2 à escolha) +2, Cavalgar +2, Justar +2, Comando +1</div><div><strong>Equipamento:</strong> Placas completas, escudo, espada longa, lança, cavalo de batalha</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Código de Cavalaria:</strong> Ao lutar para defender inocentes ou cumprir um juramento, ganha +2 dados em Combate e Vontade.</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Guarda Real / Elite</div><div class="arq-d">Membro de ordem de elite — Guarda do Rei, Patrulha da Noite, Cavaleiros do Vale.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Combate +3, Vigilância +2, Comando +2</div><div><strong>Equipamento:</strong> Armadura de elite, capa icônica, espada lendária, escudo</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Juramento Inquebrantável:</strong> Imune a suborno e sedução. +3 dados ao defender o protegido. Quebrar o juramento tem consequências catastróficas.</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Guerreiro / Soldado</div><div class="arq-d">Soldado profissional, mercenário veterano, guarda-costas. Sem ilusões sobre honra.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Combate (2 à escolha) +2, Atletismo +2, Intimidar +2</div><div><strong>Equipamento:</strong> Cota de malha, escudo, espada curta, machado, arco curto</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Sobrevivente de Cem Batalhas:</strong> Recupera 1 Ferimento Leve por sessão pela pura vontade. +1 dado em qualquer batalha campal.</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Arqueiro / Batedor</div><div class="arq-d">Caçador, batedor, atirador. Mestre da furtividade e do arco.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Combate/Arco +3, Furtividade +2, Sobrevivência +2, Vigilância +1</div><div><strong>Equipamento:</strong> Arco longo, 30 flechas, faca, couro, capa de viagem</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Olhos de Falcão:</strong> +2 dados em Vigilância. Sem penalidade por distância longa. <em>Tiro Mortal</em> 1×/sessão: +3 dados de dano.</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Espião / Infiltrador</div><div class="arq-d">Aranha, agente secreto, ladrão. Trabalha nas sombras.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Furtividade +3, Disfarce +2, Persuasão +2, Furto +2</div><div><strong>Equipamento:</strong> Roupas comuns, adagas, kit de disfarce, gazua, moedas</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Mestre dos Disfarces:</strong> Assume identidade perfeita com 1 hora de preparação. Em qualquer cidade, encontra informante útil (1 PD).</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Assassino</div><div class="arq-d">Homem Sem Rosto, sicário, executor. Treinou para tirar vidas silenciosamente.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Furtividade +2, Combate/Adaga +2, Veneno +2, Disfarce +2</div><div><strong>Equipamento:</strong> Adagas múltiplas, frascos de veneno, roupas escuras</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Ataque Furtivo:</strong> Dobra os dados de combate contra alvo desavisado. Conhece e pode criar 3 tipos de veneno.</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Mestre / Estudioso</div><div class="arq-d">Meistre da Cidadela, alquimista, escriba, estudioso de Valyria.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Conhecimento (3 áreas) +2 cada, Cura +2, Línguas +2</div><div><strong>Equipamento:</strong> Túnicas, kit de cura, livros, ervas, corvos mensageiros</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Conhecimento Profundo:</strong> 3×/sessão faz pergunta ao Narrador e recebe resposta útil. Pode tratar Ferimentos Mortais com tempo e material.</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Cortesão / Político</div><div class="arq-d">Conselheiro real, embaixador, intriguista. Joga o Jogo dos Tronos.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Persuasão +2, Etiqueta +2, Diplomacia +2, Empatia +2</div><div><strong>Equipamento:</strong> Vestes finas, joias, anel de selo, escolta pessoal</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Mestre da Conversa:</strong> Pode rerolar uma rolagem social 1×/cena. Rede de informantes em cada grande corte.</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Sacerdote / Místico</div><div class="arq-d">Septão dos Sete, Sacerdote Vermelho de R'hllor, Homem Afogado ou místico das Florestas.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Religião +3, Persuasão +2, Cura +1; Vontade +1 (atributo)</div><div><strong>Equipamento:</strong> Vestes religiosas, símbolo sagrado, livro sagrado</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Voz do Profeta:</strong> +3 dados ao profetizar. <em>Milagre Menor</em> 1×/sessão: cura ferida leve, acende fogo, ouve sussurro dos deuses.</div>
+  </div>
+
+  <div class="arq"><div class="arq-n">Bardo / Artista</div><div class="arq-d">Cantor, jogral, contador de histórias. Palavras são suas armas.</div>
+    <div class="arq-g"><div><strong>Perícias bônus:</strong> Performance +3, Persuasão +2, Etiqueta +1, Combate/Adaga +1</div><div><strong>Equipamento:</strong> Instrumento musical, roupas vistosas, adaga, livro de canções</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Canção Inspiradora:</strong> Aliados recebem +1 dado na próxima rolagem. Bem-vindo em quase qualquer corte ou taverna.</div>
+  </div>
+
+  <div class="arq" style="border-left-color:var(--g)"><div class="arq-n" style="color:var(--g)">★ Cavaleiro de Dragão (Apenas Sangue de Valyria)</div>
+    <div class="arq-d">Aquele que vinculou sua alma a um dragão. Lendário, raro, mortal. Apenas com aprovação explícita do Narrador.</div>
+    <div class="arq-g"><div><strong>Requisito:</strong> Sangue de Valyria + Vontade 4+<br><strong>Perícias bônus:</strong> Cavalgar/Dragão +3, Comando +2, +1 Vontade</div><div><strong>Equipamento:</strong> Sela de dragão, chicote de couro de dragão, armadura adaptada</div></div>
+    <div class="hbox" style="margin-top:.7rem"><strong>Vínculo de Dragão:</strong> Possui um dragão parceiro (Cap. 10). Vínculo é telepático. O dragão pode desobedecer em momentos de fúria intensa.</div>
+  </div>
+</div>
+EOF
+<!-- CAP 5 -->
+<div class="pag" id="c5">
+  <div class="cap-header"><span class="cap-num">Capítulo 5</span><h1 class="cap-tit">Atributos e Perícias</h1><div class="cap-orn">&#9670;</div></div>
+  <p>Você tem <strong>15 pontos livres</strong> para distribuir em perícias (máx. 4 na criação). Perícias vão de 0 a 5 (raramente 6). Com <strong>3+</strong> em uma perícia, escolha uma <strong>Especialização</strong> — nessas situações específicas, ganha +1 dado extra.</p>
+  <h2 class="sec">Talentos (escolha 2 na criação)</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Talento</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Braços Fortes</td><td>+1 dado em testes de Força pura</td></tr>
+      <tr><td>Reflexos Felinos</td><td>+1 dado em testes de Agilidade pura</td></tr>
+      <tr><td>Constituição de Pedra</td><td>+2 espaços de Ferimento Leve</td></tr>
+      <tr><td>Mente Brilhante</td><td>+1 dado em testes de Intelecto puro</td></tr>
+      <tr><td>Olhos de Águia</td><td>+2 dados em Vigilância</td></tr>
+      <tr><td>Memória Eidética</td><td>Lembra qualquer rosto, conversa ou documento lido</td></tr>
+      <tr><td>Sortudo</td><td>+1 Ponto de Destino por sessão</td></tr>
+      <tr><td>Cura Rápida</td><td>Recupera Ferimentos Leves em poucas horas de descanso</td></tr>
+      <tr><td>Multilíngue</td><td>Fala 3 idiomas adicionais</td></tr>
+      <tr><td>Combate com Duas Armas</td><td>Pode atacar com duas armas (−1 dado em cada)</td></tr>
+      <tr><td>Carga de Cavalaria</td><td>+2 dados de dano em ataque montado</td></tr>
+      <tr><td>Tiro Preciso</td><td>Ignora cobertura parcial em ataques a distância</td></tr>
+      <tr><td>Especialista em Veneno</td><td>Conhece +3 venenos adicionais</td></tr>
+      <tr><td>Aliado Influente</td><td>Um contato poderoso (definido com o Narrador)</td></tr>
+      <tr><td>Herói do Povo</td><td>Plebeus tendem a ajudá-lo espontaneamente</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Defeitos (opcional — +1 ponto de perícia por defeito, máx. 2)</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Defeito</th><th>Efeito em Jogo</th></tr></thead>
+    <tbody>
+      <tr><td>Inimigo Mortal</td><td>Alguém poderoso quer sua morte</td></tr>
+      <tr><td>Dívida Pesada</td><td>Deve quantia enorme ao Banco de Bravos ou similar</td></tr>
+      <tr><td>Bastardo Negado</td><td>Sua casa nega-o publicamente; portas fechadas</td></tr>
+      <tr><td>Aleijado</td><td>Deficiência física grave (perna, mão, visão)</td></tr>
+      <tr><td>Pesadelos</td><td>Sonhos proféticos perturbadores; −1 dado após descanso ruim</td></tr>
+      <tr><td>Vício</td><td>Vinho, sonho-do-pesadelo, etc.; testes periódicos de Vontade</td></tr>
+      <tr><td>Fobia</td><td>Medo intenso de algo específico (alturas, água, fogo...)</td></tr>
+      <tr><td>Código Estrito</td><td>Proibição moral rígida (não mente, não fere mulheres, etc.)</td></tr>
+      <tr><td>Loucura Familiar</td><td>Traço hereditário de instabilidade mental</td></tr>
+      <tr><td>Aparência Marcante</td><td>Sempre lembrado; difícil de se disfarçar</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Lista Completa de Perícias</h2>
+  <h3 class="sub">Combate (Força ou Agilidade)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Perícia</th><th>Atrib.</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Combate / Espada</td><td>For</td><td>Espadas de todos os tipos</td></tr>
+      <tr><td>Combate / Adaga</td><td>Agi</td><td>Adagas, facas, punhais</td></tr>
+      <tr><td>Combate / Machado</td><td>For</td><td>Machados de mão e de batalha</td></tr>
+      <tr><td>Combate / Martelo</td><td>For</td><td>Martelos, maças, moças</td></tr>
+      <tr><td>Combate / Lança</td><td>For</td><td>Lanças, alabardas, picas</td></tr>
+      <tr><td>Combate / Arco</td><td>Agi</td><td>Arcos longos, curtos, recurvos</td></tr>
+      <tr><td>Combate / Besta</td><td>Agi</td><td>Bestas leves e pesadas</td></tr>
+      <tr><td>Combate / Desarmado</td><td>For/Agi</td><td>Lutar sem armas</td></tr>
+      <tr><td>Justar</td><td>For</td><td>Justa montada em torneios</td></tr>
+      <tr><td>Resistência</td><td>Vig</td><td>Aguentar dano e exaustão</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub">Físicas (Agilidade ou Vigor)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Perícia</th><th>Atrib.</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Atletismo</td><td>For/Agi</td><td>Correr, saltar, escalar, nadar</td></tr>
+      <tr><td>Cavalgar</td><td>Agi</td><td>Montar e manobrar cavalos</td></tr>
+      <tr><td>Furtividade</td><td>Agi</td><td>Mover-se sem ser visto ou ouvido</td></tr>
+      <tr><td>Acrobacia</td><td>Agi</td><td>Equilíbrio, manobras difíceis</td></tr>
+      <tr><td>Sobrevivência</td><td>Vig/Ast</td><td>Caçada, rastreio, natureza</td></tr>
+      <tr><td>Navegação</td><td>Ast</td><td>Pilotar embarcações, ler estrelas</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub">Sociais (Astúcia ou Vontade)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Perícia</th><th>Atrib.</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Persuasão</td><td>Ast</td><td>Convencer pelo argumento lógico</td></tr>
+      <tr><td>Intimidar</td><td>Von/For</td><td>Forçar pela ameaça</td></tr>
+      <tr><td>Diplomacia</td><td>Ast</td><td>Negociações formais</td></tr>
+      <tr><td>Etiqueta</td><td>Ast</td><td>Protocolo de corte, maneiras</td></tr>
+      <tr><td>Performance</td><td>Ast</td><td>Cantar, dançar, atuar</td></tr>
+      <tr><td>Empatia</td><td>Ast</td><td>Ler emoções, detectar mentiras</td></tr>
+      <tr><td>Liderança</td><td>Von</td><td>Comandar grupos e inspirar</td></tr>
+      <tr><td>Comando</td><td>Von</td><td>Liderança em batalha</td></tr>
+      <tr><td>Disfarce</td><td>Ast</td><td>Mudar aparência e identidade</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub">Mentais (Intelecto ou Astúcia)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Perícia</th><th>Atrib.</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Conhecimento / História</td><td>Int</td><td>Eventos e geopolítica passados</td></tr>
+      <tr><td>Conhecimento / Política</td><td>Int</td><td>Casas, alianças, sucessão</td></tr>
+      <tr><td>Conhecimento / Religião</td><td>Int</td><td>Deuses, ritos, profecias</td></tr>
+      <tr><td>Conhecimento / Geografia</td><td>Int</td><td>Westeros, Essos e terras além</td></tr>
+      <tr><td>Conhecimento / Heráldica</td><td>Int</td><td>Sigilos, casas, lemas</td></tr>
+      <tr><td>Conhecimento / Dragões</td><td>Int</td><td>Histórico e biologia dracônios</td></tr>
+      <tr><td>Conhecimento / Lendas</td><td>Int</td><td>Mitos e profecias antigas</td></tr>
+      <tr><td>Línguas</td><td>Int</td><td>Idiomas além do Common</td></tr>
+      <tr><td>Investigação</td><td>Ast</td><td>Descobrir pistas ocultas</td></tr>
+      <tr><td>Vigilância</td><td>Ast</td><td>Notar detalhes e perigos</td></tr>
+      <tr><td>Memória</td><td>Int</td><td>Lembrar fatos, rostos, nomes</td></tr>
+      <tr><td>Estratégia</td><td>Int</td><td>Planejar batalhas e campanhas</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub">Técnicas (Intelecto ou Astúcia)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Perícia</th><th>Atrib.</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Cura</td><td>Int</td><td>Tratar ferimentos e doenças</td></tr>
+      <tr><td>Veneno</td><td>Int</td><td>Identificar e criar venenos</td></tr>
+      <tr><td>Alquimia</td><td>Int</td><td>Poções, fogo wildfire (verde)</td></tr>
+      <tr><td>Comércio</td><td>Ast</td><td>Negociar, mercados</td></tr>
+      <tr><td>Falsificação</td><td>Ast</td><td>Forjar documentos e sigilos</td></tr>
+      <tr><td>Furto</td><td>Agi</td><td>Roubar, abrir fechaduras</td></tr>
+      <tr><td>Empatia Animal</td><td>Ast</td><td>Lidar e treinar animais</td></tr>
+      <tr><td>Falcoaria</td><td>Ast</td><td>Treinar falcões e aves mensageiras</td></tr>
+      <tr><td>Forja</td><td>For/Int</td><td>Criar e reparar armas e armaduras</td></tr>
+      <tr><td>Magia (variada)</td><td>Von</td><td>Ver Capítulo 9</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- CAP 6 -->
+<div class="pag" id="c6">
+  <div class="cap-header"><span class="cap-num">Capítulo 6</span><h1 class="cap-tit">Equipamentos e Armas</h1><div class="cap-orn">&#9670;</div></div>
+  <div class="cit">"O aço é a vida do guerreiro. Não confie em nenhuma lâmina barata."</div>
+  <div class="box-g"><strong>Moeda:</strong> 1 Dragão de Ouro (DO) = 200 Veados de Prata (VP)</div>
+  <h2 class="sec">Armas Corpo a Corpo</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Arma</th><th>Dano</th><th>Perícia</th><th>Custo</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td>Adaga</td><td>+1</td><td>Combate/Adaga</td><td>5 VP</td><td>Furtiva; +1 em ataque sorrateiro</td></tr>
+      <tr><td>Espada Curta</td><td>+2</td><td>Combate/Espada</td><td>20 VP</td><td>Versátil, 1 mão</td></tr>
+      <tr><td>Espada Longa</td><td>+3</td><td>Combate/Espada</td><td>50 VP</td><td>Padrão dos cavaleiros</td></tr>
+      <tr><td>Espada Bastarda</td><td>+4</td><td>Combate/Espada</td><td>100 VP</td><td>1 ou 2 mãos</td></tr>
+      <tr><td>Espada Grande (Mandoble)</td><td>+5</td><td>Combate/Espada</td><td>150 VP</td><td>2 mãos; devastadora</td></tr>
+      <tr><td>Machado de Mão</td><td>+3</td><td>Combate/Machado</td><td>30 VP</td><td>Pode ser arremessado</td></tr>
+      <tr><td>Machado de Guerra</td><td>+5</td><td>Combate/Machado</td><td>120 VP</td><td>2 mãos; ignora 1 ponto de armadura</td></tr>
+      <tr><td>Maça</td><td>+3</td><td>Combate/Martelo</td><td>30 VP</td><td>Eficaz contra armaduras</td></tr>
+      <tr><td>Martelo de Guerra</td><td>+5</td><td>Combate/Martelo</td><td>150 VP</td><td>2 mãos; +2 vs armadura pesada</td></tr>
+      <tr><td>Lança</td><td>+3</td><td>Combate/Lança</td><td>20 VP</td><td>Alcance; +2 vs cavalaria carregando</td></tr>
+      <tr><td>Alabarda</td><td>+5</td><td>Combate/Lança</td><td>80 VP</td><td>2 mãos; alcance longo</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Armas a Distância</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Arma</th><th>Dano</th><th>Perícia</th><th>Custo</th><th>Alcance</th></tr></thead>
+    <tbody>
+      <tr><td>Arco Curto</td><td>+2</td><td>Combate/Arco</td><td>30 VP</td><td>60 m</td></tr>
+      <tr><td>Arco Longo</td><td>+4</td><td>Combate/Arco</td><td>80 VP</td><td>180 m</td></tr>
+      <tr><td>Arco Recurvo (Dorne)</td><td>+3</td><td>Combate/Arco</td><td>100 VP</td><td>120 m; mais portátil</td></tr>
+      <tr><td>Besta Leve</td><td>+3</td><td>Combate/Besta</td><td>60 VP</td><td>90 m; recarga 1 turno</td></tr>
+      <tr><td>Besta Pesada</td><td>+5</td><td>Combate/Besta</td><td>200 VP</td><td>150 m; recarga 2 turnos</td></tr>
+      <tr><td>Funda</td><td>+1</td><td>Combate/Arco</td><td>5 VP</td><td>30 m</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Armaduras</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Armadura</th><th>Redução</th><th>Penalidade</th><th>Custo</th></tr></thead>
+    <tbody>
+      <tr><td>Roupas Comuns</td><td>0</td><td>0</td><td>5 VP</td></tr>
+      <tr><td>Acolchoado</td><td>1</td><td>0</td><td>20 VP</td></tr>
+      <tr><td>Couro Leve</td><td>2</td><td>0</td><td>40 VP</td></tr>
+      <tr><td>Couro Reforçado</td><td>3</td><td>−1</td><td>100 VP</td></tr>
+      <tr><td>Cota de Malha</td><td>4</td><td>−1</td><td>200 VP</td></tr>
+      <tr><td>Brigantina</td><td>5</td><td>−2</td><td>400 VP</td></tr>
+      <tr><td>Armadura Composta</td><td>6</td><td>−2</td><td>800 VP</td></tr>
+      <tr><td>Placas Completas</td><td>8</td><td>−3</td><td>5 DO</td></tr>
+      <tr><td>Placas de Torneio</td><td>10</td><td>−4</td><td>20 DO</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Escudos e Itens Gerais</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Efeito / Bônus</th><th>Custo</th></tr></thead>
+    <tbody>
+      <tr><td>Escudo Pequeno (Targe)</td><td>+1 dado de defesa</td><td>30 VP</td></tr>
+      <tr><td>Escudo Médio (Heater)</td><td>+2 dados de defesa</td><td>80 VP</td></tr>
+      <tr><td>Escudo Grande (Tower)</td><td>+3 dados de defesa; mov. reduzido</td><td>150 VP</td></tr>
+      <tr><td>Cavalo de Carga</td><td>30 km/dia; bagagem</td><td>10 DO</td></tr>
+      <tr><td>Cavalo de Batalha</td><td>Treinado para guerra</td><td>50 DO</td></tr>
+      <tr><td>Falcão Treinado</td><td>Caça e mensageiro</td><td>5 DO</td></tr>
+      <tr><td>Corvo Mensageiro</td><td>Voa para destinos conhecidos</td><td>1 DO</td></tr>
+      <tr><td>Kit de Cura</td><td>+1 dado em Cura</td><td>20 VP</td></tr>
+      <tr><td>Kit de Espião</td><td>Disfarce, gazua, espelho</td><td>1 DO</td></tr>
+      <tr><td>Veneno (frasco)</td><td>Variado por tipo</td><td>5+ DO</td></tr>
+      <tr><td>Vestes Nobres</td><td>+1 dado em Etiqueta formal</td><td>5 DO</td></tr>
+      <tr><td>Provisões (1 mês)</td><td>Alimentação básica</td><td>3 VP</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box"><div class="box-t">Aço Valiriano — Armas Lendárias</div>
+    <p>Armas de <strong>Aço Valiriano</strong> são extraordinariamente raras — cada uma é um tesouro de casa. Elas: adicionam +2 ao Dano base; nunca precisam de amolação; ferem Caminhantes Brancos (Outros); reduzem 1 ponto de Redução da armadura inimiga; valem 50+ DO se encontrar comprador.</p>
+    <p><em>Exemplos históricos: Gelo (Stark), Coração de Leão (Lannister), Fogo Longo (Mormont), Luto (Joffrey).</em></p>
+  </div>
+</div>
+
+<!-- CAP 7 -->
+<div class="pag" id="c7">
+  <div class="cap-header"><span class="cap-num">Capítulo 7</span><h1 class="cap-tit">Combate</h1><div class="cap-orn">&#9670;</div></div>
+  <div class="cit">"Quando há sangue no chão, todos os homens ficam iguais."</div>
+  <h2 class="sec">Sequência de Combate</h2>
+  <ol class="li">
+    <li><strong>Iniciativa:</strong> Todos rolam Agilidade + Vigilância. Mais sucessos age primeiro.</li>
+    <li><strong>Rodada:</strong> Cada combatente recebe <strong>1 Ação Principal + 1 Ação Menor + 1 Reação</strong>.</li>
+    <li><strong>Resolver ações</strong> em ordem de iniciativa.</li>
+    <li><strong>Nova rodada</strong> até o combate terminar.</li>
+  </ol>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Exemplos</th></tr></thead>
+    <tbody>
+      <tr><td>Ação Principal</td><td>Atacar, lançar feitiço, correr (3× mov.), manobra especial, comandar tropas</td></tr>
+      <tr><td>Ação Menor</td><td>Mover 6 m, sacar arma, recarregar, mirar (+1 dado), levantar-se, abrir porta</td></tr>
+      <tr><td>Reação</td><td>Defender, aparar, esquivar, contra-atacar (requer talento especial)</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Atacar e Defender</h2>
+  <div class="box-r">
+    <p><strong>Atacante:</strong> Atributo (Força ou Agilidade) + Perícia de Combate</p>
+    <p><strong>Defensor:</strong> Agilidade + Combate (ou Acrobacia) + Bônus de Escudo</p>
+    <p><strong>Margem de Sucesso (MS)</strong> = Sucessos do Atacante − Sucessos do Defensor</p>
+    <p>MS ≤ 0: ataque erra. MS > 0: ataque acerta.</p>
+    <p><strong>Dano Total = Dano da Arma + MS − Redução da Armadura</strong></p>
+  </div>
+  <div class="box"><div class="box-t">Tabela de Aplicação de Dano</div>
+    <div class="tw"><table>
+      <thead><tr><th>Dano Final</th><th>Ferimento Causado</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>Armadura aguenta — sem efeito</td></tr>
+        <tr><td>1–2</td><td>1 Ferimento Leve</td></tr>
+        <tr><td>3–4</td><td>1 Ferimento Grave + 1 Leve</td></tr>
+        <tr><td>5–6</td><td>2 Ferimentos Graves</td></tr>
+        <tr><td>7–8</td><td>1 Ferimento Mortal + 1 Grave</td></tr>
+        <tr><td>9+</td><td>2 Ferimentos Mortais</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <h2 class="sec">Manobras Especiais</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Manobra</th><th>Como Funciona</th></tr></thead>
+    <tbody>
+      <tr><td>Desarmar</td><td>Sem dano; defensor +2 dados defesa; 2+ MS: arma cai a 3 m</td></tr>
+      <tr><td>Derrubar</td><td>Força+Combate vs Força+Atletismo; vitória derruba; caído −2 dados defesa</td></tr>
+      <tr><td>Mira</td><td>Ação Menor; +2 dados próximo ataque (cumulativo até +4)</td></tr>
+      <tr><td>Defender</td><td>Ação Principal; +3 dados defesa até próximo turno; sem ataque</td></tr>
+      <tr><td>Ataque Total</td><td>Sacrifica defesa (0 dados); ganha +3 dados de ataque</td></tr>
+      <tr><td>Investida</td><td>Mova 6+ m em linha reta; a pé +1 dado; montado em cavalo de guerra +3 dano</td></tr>
+      <tr><td>Ataque Mirado</td><td>−2 dados; Cabeça: dano dobrado; Braço/Perna: alija; Olhos: cega</td></tr>
+      <tr><td>Empurrar</td><td>Força+Atletismo; empurra até 3 m (mortal perto de precipícios)</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Modificadores de Combate</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Situação</th><th>Modificador</th></tr></thead>
+    <tbody>
+      <tr><td>Atacar alvo desavisado</td><td>Atacante +3 dados</td></tr>
+      <tr><td>Atacante surpreso</td><td>−3 dados</td></tr>
+      <tr><td>Alvo no chão (prone)</td><td>+2 corpo a corpo, −2 a distância</td></tr>
+      <tr><td>Cobertura parcial</td><td>Defensor +2 dados</td></tr>
+      <tr><td>Cobertura total</td><td>Ataque impossível</td></tr>
+      <tr><td>Visibilidade ruim (chuva, fumaça)</td><td>−1 dado</td></tr>
+      <tr><td>Escuridão completa</td><td>−3 dados</td></tr>
+      <tr><td>Lutar com 2 armas</td><td>−1 dado em ambas</td></tr>
+      <tr><td>Múltiplos atacantes (cada extra)</td><td>Defensor −1 dado</td></tr>
+      <tr><td>Combate montado vs a pé</td><td>Montado +2 dados</td></tr>
+      <tr><td>Ferimento Grave ativo</td><td>−2 dados em rolagens físicas</td></tr>
+      <tr><td>Exausto</td><td>−1 dado</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Morte e Sobrevivência</h2>
+  <p>Com todos os 3 Ferimentos Mortais preenchidos, o personagem está <strong>Morrendo</strong>. Tem turnos iguais ao seu Vigor antes de falecer. Para salvar: <strong>Cura (Dif. 4)</strong> dentro do prazo. <strong>Resistir à Morte:</strong> Gaste 2 PD para sobreviver de forma narrativa.</p>
+  <h3 class="sub">Cicatrizes Permanentes</h3>
+  <p>Ao sobreviver a Ferimento Mortal, role 1d6:</p>
+  <div class="tw"><table>
+    <thead><tr><th>1d6</th><th>Cicatriz</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Cicatriz visível — +1 Intimidar, −1 em etiqueta formal</td></tr>
+      <tr><td>3</td><td>Membro enfraquecido — −1 dado em uma perícia física específica</td></tr>
+      <tr><td>4</td><td>Olho perdido — −1 em ataques a distância e Vigilância</td></tr>
+      <tr><td>5</td><td>Perna ferida — movimento reduzido em 1/3</td></tr>
+      <tr><td>6</td><td>Ferida grave — −1 permanente em Vigor (revertível com magia)</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Batalhas em Massa</h2>
+  <p><strong>Força de Exército (FE):</strong> 1=50; 2=200; 3=500; 4=1.000; 5=3.000; 6=5.000; 7=10.000; 8=20.000; 9=50.000; 10=100.000+</p>
+  <p>Comandantes rolam <strong>Estratégia + Comando</strong>. Vencedor reduz FE inimiga em 1 por 2 sucessos de margem. FE 0 = derrota. Feitos heroicos de PJs adicionam +1 dado ao seu lado.</p>
+</div>
+
+<!-- CAP 8 -->
+<div class="pag" id="c8">
+  <div class="cap-header"><span class="cap-num">Capítulo 8</span><h1 class="cap-tit">Intriga e Política</h1><div class="cap-orn">&#9670;</div></div>
+  <div class="cit">"O caos não é um abismo. O caos é uma escada."<br><em>— Petyr Baelish</em></div>
+  <h2 class="sec">Conflitos Sociais</h2>
+  <p>Quando dois personagens têm objetivos opostos numa interação, resolve-se como um combate social. Cada um tem uma <strong>Resistência Social = Astúcia + Vontade + Status</strong>.</p>
+  <p>O manipulador rola sua perícia social; o alvo rola Resistência Social. Vencer remove 1 ponto de <strong>Compostura</strong> do alvo (igual à Vontade). Compostura 0 = o alvo cede, age como o manipulador quer.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Técnica</th><th>Perícia</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Persuadir</td><td>Persuasão</td><td>Convence pelo argumento lógico</td></tr>
+      <tr><td>Intimidar</td><td>Intimidar</td><td>Força pelo medo (gera ressentimento)</td></tr>
+      <tr><td>Seduzir</td><td>Persuasão + Empatia</td><td>Manipula pela atração</td></tr>
+      <tr><td>Enganar</td><td>Persuasão + Disfarce</td><td>Engana com mentiras</td></tr>
+      <tr><td>Negociar</td><td>Diplomacia</td><td>Acordo mútuo — ambos cedem algo</td></tr>
+      <tr><td>Bajular</td><td>Etiqueta + Persuasão</td><td>Elogios e protocolo formal</td></tr>
+      <tr><td>Provocar</td><td>Empatia + Astúcia</td><td>Faz o alvo agir por raiva</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Espionagem e Informação</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Nível</th><th>Tipo</th><th>Exemplos</th></tr></thead>
+    <tbody>
+      <tr><td>Dif. 2</td><td>Comum</td><td>Boatos, fofocas, conhecimento público</td></tr>
+      <tr><td>Dif. 4</td><td>Privado</td><td>Casos amorosos, dívidas, fraquezas</td></tr>
+      <tr><td>Dif. 6</td><td>Secreto</td><td>Conspirações, planos militares</td></tr>
+      <tr><td>Dif. 8</td><td>Mortal</td><td>Identidade de assassinos, traições, paternidade real</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Recursos para investigação:</strong> 1 semana extra +1 dado; 1 DO de suborno +1 dado; aliado bem-conectado +2 dados; tortura +3 dados (−1 Reputação permanente).</p>
+  <h2 class="sec">Reputação</h2>
+  <p>Cada personagem tem Reputação (−3 a +3) em 5 esferas: <strong>Honra, Belicosidade, Astúcia, Crueldade, Generosidade</strong>. Afeta como NPCs reagem. Cada decisão importante pode mover esses valores.</p>
+  <h2 class="sec">Atributos da Casa</h2>
+  <p>Toda Casa tem 5 atributos coletivos (1–10): <strong>Defesa</strong> (castelos), <strong>Forças</strong> (soldados), <strong>Influência</strong> (política), <strong>Riqueza</strong>, <strong>Terras</strong>. Vitórias e derrotas dos personagens afetam esses valores.</p>
+  <h2 class="sec">Conspirações</h2>
+  <p>Plano de longo prazo dividido em <strong>Etapas</strong>. A cada movimento, role contra ser descoberto (<strong>Risco de Detecção</strong> começa em Dif. 2, sobe +1 por movimento arriscado). Inimigos com Investigação podem caçar ativamente.</p>
+</div>
+
+<!-- CAP 9 -->
+<div class="pag" id="c9">
+  <div class="cap-header"><span class="cap-num">Capítulo 9</span><h1 class="cap-tit">Magia e o Sobrenatural</h1><div class="cap-orn">&#9670;</div></div>
+  <div class="cit">"A magia é como uma espada sem cabo. Não há forma segura de usá-la."<br><em>— Maester Marwyn</em></div>
+  <p>A magia em Westeros é rara, perigosa e mal compreendida. <strong>Sempre há um preço.</strong> Mecanicamente: <strong>Vontade + Magia (específica)</strong> contra a Dificuldade do feitiço.</p>
+  <h2 class="sec">Magia do Fogo — R'hllor</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Feitiço</th><th>Custo</th><th>Dif.</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Visão nas Chamas</td><td>1 hora de meditação</td><td>3</td><td>Pista críptica do Narrador</td></tr>
+      <tr><td>Acender Chama</td><td>1 Vigor</td><td>2</td><td>Acende fogo a até 10 m</td></tr>
+      <tr><td>Imunidade ao Fogo</td><td>1 Vigor</td><td>3</td><td>Fogo não queima por 1 hora</td></tr>
+      <tr><td>Sombra Assassina</td><td>1 Vontade permanente</td><td>6</td><td>Cria assassino de sombra (dura até matar alvo)</td></tr>
+      <tr><td>Ressurreição</td><td>Sangue + 1 Vigor perm.</td><td>7</td><td>Ressuscita morto recente (com sequelas)</td></tr>
+      <tr><td>Bola de Fogo</td><td>2 Vigor</td><td>5</td><td>Cone de fogo: +10 dano em área 3 m</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Magia de Sangue — Valyriana</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Feitiço</th><th>Custo</th><th>Dif.</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Maldição Menor</td><td>Sangue do alvo</td><td>4</td><td>Alvo: −2 dados em tudo por 1 dia</td></tr>
+      <tr><td>Vínculo Sanguíneo</td><td>Sangue mútuo</td><td>5</td><td>Vínculo telepático permanente</td></tr>
+      <tr><td>Ataque Sangrento</td><td>1 Vigor</td><td>5</td><td>+8 dano mágico direto</td></tr>
+      <tr><td>Maldição Mortal</td><td>1 Ferimento Mortal</td><td>7</td><td>Alvo morre em 1 mês sem contra-feitiço</td></tr>
+      <tr><td>Despertar Dragão</td><td>Sangue real + sacrifício</td><td>8</td><td>Choca ovo de dragão (extremamente raro)</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Skinchanging — Mudança de Pele</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Ação</th><th>Custo</th><th>Dif.</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Entrar em Animal Pequeno</td><td>1 Vigor</td><td>3</td><td>Vê pelos olhos por 10 min</td></tr>
+      <tr><td>Entrar em Animal Grande</td><td>2 Vigor</td><td>4</td><td>Controla animal por 30 min</td></tr>
+      <tr><td>Vínculo Permanente</td><td>1 Vontade perm.</td><td>5</td><td>Vínculo eterno com animal</td></tr>
+      <tr><td>Possuir Humano</td><td>3 Vigor + sangue</td><td>7</td><td>Controla humano (moralmente proibido)</td></tr>
+      <tr><td>Habitar em Morrer</td><td>Vida do personagem</td><td>8</td><td>Mente vai para animal vinculado</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Greensight — Visão Verde</h2>
+  <p>Não é ativada voluntariamente — vem em sonhos. 1–3 visões proféticas por aventura. Sempre crípticas mas verdadeiras. Com treino de uma Criança da Floresta, pode-se entrar em Weirwoods para ver passado, presente e futuro.</p>
+  <h2 class="sec">Criaturas Sobrenaturais</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Criatura</th><th>Atributos-Chave</th><th>Vulnerabilidade</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td>Os Outros (Caminhantes Brancos)</td><td>For 5, Agi 5, Vig 6</td><td>Vidro de Dragão; Aço Valiriano</td><td>Levantam mortos como Wights</td></tr>
+      <tr><td>Wights (mortos-vivos)</td><td>For 3, Vig 4</td><td>Fogo (único jeito de matar)</td><td>Imunes à dor; atacam em hordas</td></tr>
+      <tr><td>Lobo Gigante</td><td>For 5, Agi 4, Vig 5</td><td>Normal</td><td>Mordida +5 dano; vínculo Stark</td></tr>
+      <tr><td>Gigante do Norte</td><td>For 7, Vig 8</td><td>Normal</td><td>Clava +8 dano; 4 m de altura</td></tr>
+      <tr><td>Crianças da Floresta</td><td>Int 6, Von 6</td><td>Vulneráveis ao fogo</td><td>Magia antiga das florestas</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- CAP 10 -->
+<div class="pag" id="c10">
+  <div class="cap-header"><span class="cap-num">Capítulo 10</span><h1 class="cap-tit">Dragões</h1><div class="cap-orn">&#9670;</div></div>
+  <div class="cit">"Os dragões são fogo encarnado. E fogo é poder."</div>
+  <p>Os dragões são as criaturas mais poderosas do mundo conhecido. Apenas indivíduos com <strong>Sangue de Valyria</strong> podem vincular-se a um.</p>
+  <h2 class="sec">Tamanho e Poder</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Tamanho</th><th>Idade</th><th>Atributos</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td>Recém-chocado</td><td>0–1 ano</td><td>For 2, Vig 2</td><td>Pequeno demais para montar</td></tr>
+      <tr><td>Jovem</td><td>1–10 anos</td><td>For 4, Vig 4</td><td>Montável por crianças; fogo limitado</td></tr>
+      <tr><td>Adolescente</td><td>10–30 anos</td><td>For 6, Vig 6</td><td>Combate básico; montável</td></tr>
+      <tr><td>Adulto</td><td>30–100 anos</td><td>For 8, Vig 8</td><td>Cavalo de batalha completo</td></tr>
+      <tr><td>Maduro</td><td>100–200 anos</td><td>For 10, Vig 10</td><td>Lendário, gigantesco</td></tr>
+      <tr><td>Antigo</td><td>200+ anos</td><td>For 12, Vig 12</td><td>Como Balerion — destrói cidades</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Sopro de Fogo (Dracarys)</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Tamanho</th><th>Alcance</th><th>Largura</th><th>Dano</th></tr></thead>
+    <tbody>
+      <tr><td>Jovem</td><td>5 m</td><td>2 m</td><td>+6</td></tr>
+      <tr><td>Adolescente</td><td>15 m</td><td>5 m</td><td>+10</td></tr>
+      <tr><td>Adulto</td><td>30 m</td><td>10 m</td><td>+15</td></tr>
+      <tr><td>Maduro</td><td>60 m</td><td>20 m</td><td>+20</td></tr>
+      <tr><td>Antigo</td><td>100+ m</td><td>30+ m</td><td>+30 (cidades inteiras)</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Habilidades dos Dragões</h2>
+  <ul class="li">
+    <li><strong>Voo:</strong> Adultos cobrem 200 km/dia; Antigos até 500 km/dia. Mobilidade tridimensional em combate.</li>
+    <li><strong>Garras e Mordida:</strong> Garras = Força/2 dano; Mordida = Força dano. Adultos despedaçam cavaleiros em armadura.</li>
+    <li><strong>Couraça:</strong> Escamas = Redução igual ao Tamanho. Flechas comuns pouco machucam adultos.</li>
+    <li><strong>Imunidade ao Fogo:</strong> Jamais feridos por chamas. Pontos fracos: olhos, garganta, juntas das asas.</li>
+  </ul>
+  <h2 class="sec">Vinculação</h2>
+  <p>Para reivindicar um dragão adulto: <strong>Vontade + Comando</strong> (Dif. = Tamanho do dragão). Falha = queimado ou comido. Sucesso = vínculo eterno, ressonância telepática.</p>
+  <h2 class="sec">Dragões Históricos</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Dragão</th><th>Cavaleiro</th><th>Cor</th><th>Características</th></tr></thead>
+    <tbody>
+      <tr><td>Balerion, o Terror Negro</td><td>Aegon, o Conquistador</td><td>Negro</td><td>O maior. Sopro derretia castelos. Tamanho Antigo.</td></tr>
+      <tr><td>Vhagar</td><td>Visenya / Aemond</td><td>Verde-bronze</td><td>2º maior. Matou Lucerys na Dança dos Dragões.</td></tr>
+      <tr><td>Meraxes</td><td>Rhaenys</td><td>Prata</td><td>Morreu em Dorne com flecha no olho.</td></tr>
+      <tr><td>Caraxes, o Sanguinário</td><td>Daemon Targaryen</td><td>Vermelho</td><td>Magro e agressivo. Duelo lendário com Vhagar.</td></tr>
+      <tr><td>Syrax</td><td>Rhaenyra Targaryen</td><td>Amarelo</td><td>Dragão da Rainha Rhaenyra.</td></tr>
+      <tr><td>Drogon</td><td>Daenerys Targaryen</td><td>Negro e vermelho</td><td>O maior dos novos. Possível reencarnação de Balerion.</td></tr>
+      <tr><td>Rhaegal</td><td>Daenerys / Jon Snow</td><td>Verde</td><td>Morreu com flecha de Escorpião gigante.</td></tr>
+      <tr><td>Viserion</td><td>Daenerys / Rei da Noite</td><td>Creme e ouro</td><td>Ressuscitado como Wight de dragão pelo Rei da Noite.</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- CAP 11 -->
+<div class="pag" id="c11">
+  <div class="cap-header"><span class="cap-num">Capítulo 11</span><h1 class="cap-tit">Evolução e Experiência</h1><div class="cap-orn">&#9670;</div></div>
+  <div class="cit">"Não é fraqueza crescer. É fraqueza negar que cresceu."</div>
+  <p>Em vez de níveis, <strong>Sangue &amp; Fogo</strong> usa <strong>Pontos de Experiência (PX)</strong>. Para evoluir uma perícia, além de ter PX, o personagem precisa de treino narrado ou uso prático comprovado em jogo.</p>
+  <h2 class="sec">Ganhando PX</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Ação / Evento</th><th>PX Ganhos</th></tr></thead>
+    <tbody>
+      <tr><td>Participar de uma sessão</td><td>2</td></tr>
+      <tr><td>Resolver problema com criatividade ou interpretação</td><td>1</td></tr>
+      <tr><td>Interpretar bem um Laço ou Juramento</td><td>1</td></tr>
+      <tr><td>Cumprir Juramento difícil</td><td>2</td></tr>
+      <tr><td>Sobreviver a Ferimento Mortal</td><td>2</td></tr>
+      <tr><td>Derrotar inimigo importante</td><td>1–3</td></tr>
+      <tr><td>Cumprir etapa do objetivo da campanha</td><td>3–5</td></tr>
+      <tr><td>Cumprir objetivo final da campanha</td><td>5–10</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">Gastando PX</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Melhoria</th><th>Custo (PX)</th></tr></thead>
+    <tbody>
+      <tr><td>Perícia 0 → 1</td><td>1</td></tr>
+      <tr><td>Perícia 1 → 2</td><td>2</td></tr>
+      <tr><td>Perícia 2 → 3</td><td>3</td></tr>
+      <tr><td>Perícia 3 → 4</td><td>5</td></tr>
+      <tr><td>Perícia 4 → 5</td><td>8</td></tr>
+      <tr><td>Perícia 5 → 6 (raro)</td><td>15</td></tr>
+      <tr><td>+1 em Atributo (até 4)</td><td>5 × novo nível</td></tr>
+      <tr><td>+1 em Atributo (acima de 4)</td><td>10 × novo nível</td></tr>
+      <tr><td>Novo Talento</td><td>10</td></tr>
+      <tr><td>Remover Defeito</td><td>15</td></tr>
+      <tr><td>Aprender nova língua</td><td>3</td></tr>
+      <tr><td>Estudar nova área de Magia</td><td>20</td></tr>
+      <tr><td>+1 Status (com justificativa narrativa)</td><td>30</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box-g"><strong>Treino Obrigatório:</strong> Para evoluir uma perícia, o personagem precisa de pelo menos uma cena onde usou a habilidade em jogo ou treinou com um mestre. O Narrador tem a palavra final sobre quando uma evolução faz sentido narrativo.</div>
+</div>
+EOF2
+<!-- FICHA DE PERSONAGEM -->
+<div class="pag" id="ficha">
+<div class="cap-header"><span class="cap-num">Apêndice A</span><h1 class="cap-tit">Ficha de Personagem</h1><div class="cap-orn">&#9670;</div></div>
+<style>
+.ficha{background:#F5E6C8;border:2px solid #B8860B;padding:1.8rem;margin:1rem 0;}
+.ficha-header{font-family:'Cinzel',serif;font-size:.68rem;font-weight:700;letter-spacing:.25em;color:#B8860B;text-align:center;display:block;margin-bottom:1.3rem;padding-bottom:.65rem;border-bottom:1px solid #B8860B;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.9rem;}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem;margin-bottom:.9rem;}
+.fc{display:flex;flex-direction:column;gap:.15rem;}
+.fl{font-family:'Cinzel',serif;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B8860B;}
+.fi{border:none;border-bottom:1px solid #C8A96E;background:transparent;padding:.26rem .15rem;font-family:'Crimson Text',serif;font-size:.97rem;color:#1A1A1A;outline:none;width:100%;}
+.fi:focus{border-bottom-color:#8B0000;}
+.fst{font-family:'Cinzel',serif;font-size:.67rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#8B0000;margin:1.3rem 0 .7rem;padding-bottom:.35rem;border-bottom:1px solid #C8A96E;}
+.ag{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-bottom:.9rem;}
+.abox{display:flex;flex-direction:column;align-items:center;background:#FDFAF4;border:1px solid #C8A96E;border-top:3px solid #8B0000;padding:.5rem .2rem;border-radius:1px;}
+.an{font-family:'Cinzel',serif;font-size:.5rem;font-weight:700;letter-spacing:.07em;color:#B8860B;text-align:center;margin-bottom:.3rem;}
+.av{border:none;border-bottom:2px solid #8B0000;background:transparent;font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;color:#8B0000;text-align:center;width:2.2rem;outline:none;}
+.fl2{display:flex;align-items:center;gap:.85rem;margin-bottom:.5rem;}
+.flab{font-family:'Cinzel',serif;font-size:.6rem;font-weight:700;color:#8B0000;width:110px;flex-shrink:0;}
+.fbxs{display:flex;gap:.3rem;flex-wrap:wrap;}
+.fb{width:20px;height:20px;border:1px solid #1A1A1A;border-radius:2px;cursor:pointer;background:transparent;transition:background .13s;display:inline-block;vertical-align:middle;}
+.fb:hover{background:rgba(139,0,0,.15);}
+.fb.m{background:#8B0000;}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1.2rem;margin-bottom:1rem;}
+.pl{display:flex;align-items:center;gap:.4rem;padding:.17rem 0;border-bottom:1px dotted #C8A96E;}
+.pn{flex:1;font-size:.84rem;color:#1A1A1A;}
+.pa{font-size:.68rem;color:#B8860B;font-weight:600;min-width:27px;}
+.pi{width:25px;border:none;border-bottom:1px solid #C8A96E;background:transparent;text-align:center;font-family:'Cinzel',serif;font-size:.85rem;font-weight:700;color:#8B0000;outline:none;}
+.el{display:grid;grid-template-columns:2fr 1fr 2fr;gap:.4rem;padding:.26rem 0;border-bottom:1px dotted #C8A96E;}
+.na{width:100%;border:1px solid #C8A96E;background:rgba(255,255,255,.5);padding:.52rem;font-family:'Crimson Text',serif;font-size:.92rem;color:#1A1A1A;resize:vertical;min-height:70px;outline:none;}
+</style>
+<div class="ficha">
+<span class="ficha-header">SANGUE &amp; FOGO — FICHA DE PERSONAGEM</span>
+
+<div class="fg2">
+  <div class="fc"><span class="fl">Nome do Personagem</span><input class="fi" type="text" placeholder="..."></div>
+  <div class="fc"><span class="fl">Casa / Origem</span><input class="fi" type="text" placeholder="..."></div>
+</div>
+<div class="fg3">
+  <div class="fc"><span class="fl">Arquétipo</span><input class="fi" type="text" placeholder="..."></div>
+  <div class="fc"><span class="fl">Status Social (1–7)</span><input class="fi" type="text" placeholder="..."></div>
+  <div class="fc"><span class="fl">Idade</span><input class="fi" type="text" placeholder="..."></div>
+</div>
+<div class="fg2">
+  <div class="fc"><span class="fl">Laço 1</span><input class="fi" type="text" placeholder="..."></div>
+  <div class="fc"><span class="fl">Laço 2</span><input class="fi" type="text" placeholder="..."></div>
+</div>
+<div class="fg2">
+  <div class="fc"><span class="fl">Laço 3</span><input class="fi" type="text" placeholder="..."></div>
+  <div class="fc"><span class="fl">Juramento Principal</span><input class="fi" type="text" placeholder="..."></div>
+</div>
+
+<div class="fst">Atributos</div>
+<div class="ag">
+  <div class="abox"><div class="an">FORÇA</div><input class="av" type="text" maxlength="1" placeholder="1"></div>
+  <div class="abox"><div class="an">AGILIDADE</div><input class="av" type="text" maxlength="1" placeholder="1"></div>
+  <div class="abox"><div class="an">VIGOR</div><input class="av" type="text" maxlength="1" placeholder="1"></div>
+  <div class="abox"><div class="an">INTELECTO</div><input class="av" type="text" maxlength="1" placeholder="1"></div>
+  <div class="abox"><div class="an">ASTÚCIA</div><input class="av" type="text" maxlength="1" placeholder="1"></div>
+  <div class="abox"><div class="an">VONTADE</div><input class="av" type="text" maxlength="1" placeholder="1"></div>
+</div>
+
+<div class="fst">Ferimentos</div>
+<div class="fl2"><span class="flab">Leves (Vigor+3)</span>
+  <div class="fbxs">
+    <div class="fb" onclick="this.classList.toggle('m')"></div><div class="fb" onclick="this.classList.toggle('m')"></div>
+    <div class="fb" onclick="this.classList.toggle('m')"></div><div class="fb" onclick="this.classList.toggle('m')"></div>
+    <div class="fb" onclick="this.classList.toggle('m')"></div><div class="fb" onclick="this.classList.toggle('m')"></div>
+    <div class="fb" onclick="this.classList.toggle('m')"></div><div class="fb" onclick="this.classList.toggle('m')"></div>
+  </div>
+</div>
+<div class="fl2"><span class="flab">Graves (Vigor)</span>
+  <div class="fbxs">
+    <div class="fb" onclick="this.classList.toggle('m')"></div><div class="fb" onclick="this.classList.toggle('m')"></div>
+    <div class="fb" onclick="this.classList.toggle('m')"></div><div class="fb" onclick="this.classList.toggle('m')"></div>
+    <div class="fb" onclick="this.classList.toggle('m')"></div>
+  </div>
+</div>
+<div class="fl2"><span class="flab">Mortais (3)</span>
+  <div class="fbxs">
+    <div class="fb" onclick="this.classList.toggle('m')" style="border-color:#8B0000"></div>
+    <div class="fb" onclick="this.classList.toggle('m')" style="border-color:#8B0000"></div>
+    <div class="fb" onclick="this.classList.toggle('m')" style="border-color:#8B0000"></div>
+  </div>
+</div>
+
+<div class="fst">Pontos de Destino</div>
+<div class="fl2"><span class="flab">PD atuais</span>
+  <div class="fbxs">
+    <div class="fb" onclick="this.classList.toggle('m')" style="border-color:#B8860B"></div>
+    <div class="fb" onclick="this.classList.toggle('m')" style="border-color:#B8860B"></div>
+    <div class="fb" onclick="this.classList.toggle('m')" style="border-color:#B8860B"></div>
+    <div class="fb" onclick="this.classList.toggle('m')" style="border-color:#B8860B"></div>
+    <div class="fb" onclick="this.classList.toggle('m')" style="border-color:#B8860B"></div>
+  </div>
+  <span style="font-family:'Cinzel',serif;font-size:.6rem;color:#B8860B;margin-left:.5rem">PD MÁX:</span>
+  <input class="fi" type="text" maxlength="1" placeholder="3" style="width:1.8rem">
+</div>
+
+<div class="fst">Perícias</div>
+<div class="pcols">
+  <div>
+    <div class="pl"><span class="pn">Combate / Espada</span><span class="pa">For</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Combate / Adaga</span><span class="pa">Agi</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Combate / Machado</span><span class="pa">For</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Combate / Martelo</span><span class="pa">For</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Combate / Lança</span><span class="pa">For</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Combate / Arco</span><span class="pa">Agi</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Combate / Besta</span><span class="pa">Agi</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Combate / Desarmado</span><span class="pa">For</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Justar</span><span class="pa">For</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Resistência</span><span class="pa">Vig</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Atletismo</span><span class="pa">For</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Cavalgar</span><span class="pa">Agi</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Furtividade</span><span class="pa">Agi</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Acrobacia</span><span class="pa">Agi</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Sobrevivência</span><span class="pa">Vig</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Navegação</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Cura</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Veneno</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Alquimia</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Forja</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+  </div>
+  <div>
+    <div class="pl"><span class="pn">Persuasão</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Intimidar</span><span class="pa">Von</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Diplomacia</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Etiqueta</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Performance</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Empatia</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Liderança</span><span class="pa">Von</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Comando</span><span class="pa">Von</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Disfarce</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Investigação</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Vigilância</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Memória</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Estratégia</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Conhecimento / História</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Conhecimento / Política</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Línguas</span><span class="pa">Int</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Empatia Animal</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Furto</span><span class="pa">Agi</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Falsificação</span><span class="pa">Ast</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+    <div class="pl"><span class="pn">Magia (especificar)</span><span class="pa">Von</span><input class="pi" type="text" maxlength="1" placeholder="0"></div>
+  </div>
+</div>
+
+<div class="fst">Equipamentos e Armas</div>
+<div style="display:grid;grid-template-columns:2fr 1fr 2fr;gap:.4rem;margin-bottom:.3rem;font-family:'Cinzel',serif;font-size:.6rem;font-weight:700;letter-spacing:.1em;color:#8B0000;text-transform:uppercase;">
+  <span>Item / Arma</span><span>Dano</span><span>Notas</span>
+</div>
+<div class="el"><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."></div>
+<div class="el"><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."></div>
+<div class="el"><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."></div>
+<div class="el"><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."></div>
+<div class="el"><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."><input class="fi" type="text" placeholder="..."></div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:.7rem;margin-top:.9rem;">
+  <div class="fc"><span class="fl">Armadura</span><input class="fi" type="text" placeholder="..."></div>
+  <div class="fc"><span class="fl">Redução</span><input class="fi" type="text" placeholder="0"></div>
+  <div class="fc"><span class="fl">Penalidade</span><input class="fi" type="text" placeholder="0"></div>
+  <div class="fc"><span class="fl">Ouro / Prata</span><input class="fi" type="text" placeholder="0 DO / 0 VP"></div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.7rem;">
+  <div class="fc"><span class="fl">Escudo</span><input class="fi" type="text" placeholder="..."></div>
+  <div class="fc"><span class="fl">Bônus de Defesa</span><input class="fi" type="text" placeholder="..."></div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.9rem;">
+  <div>
+    <div class="fst" style="margin-top:0">Talentos</div>
+    <input class="fi" type="text" placeholder="..." style="margin-bottom:.35rem">
+    <input class="fi" type="text" placeholder="..." style="margin-bottom:.35rem">
+    <input class="fi" type="text" placeholder="...">
+  </div>
+  <div>
+    <div class="fst" style="margin-top:0">Defeitos</div>
+    <input class="fi" type="text" placeholder="..." style="margin-bottom:.35rem">
+    <input class="fi" type="text" placeholder="...">
+  </div>
+</div>
+
+<div class="fst">Habilidade da Casa</div>
+<textarea class="na" placeholder="Descreva a habilidade especial da sua casa..." style="min-height:50px"></textarea>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-top:.9rem;">
+  <div class="fc"><span class="fl">Pontos de Experiência (PX)</span><input class="fi" type="text" placeholder="0"></div>
+  <div class="fc"><span class="fl">Reputação (Honra/Belic./Astúcia)</span><input class="fi" type="text" placeholder="0 / 0 / 0"></div>
+  <div class="fc"><span class="fl">Reputação (Crueldade/Generosidade)</span><input class="fi" type="text" placeholder="0 / 0"></div>
+</div>
+
+<div class="fst">História, Motivações e Notas</div>
+<textarea class="na" placeholder="Escreva a história, motivações e notas do personagem..."></textarea>
+</div>
+</div>
+
+<!-- REFERÊNCIA RÁPIDA -->
+<div class="pag" id="ref">
+<div class="cap-header"><span class="cap-num">Apêndice B</span><h1 class="cap-tit">Referência Rápida</h1><div class="cap-orn">&#9670;</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;">
+
+  <div class="box"><div class="box-t">Sistema de Dados</div>
+    <p>Role <strong>Atributo + Perícia</strong> em d6.</p>
+    <p>Cada <strong>4, 5 ou 6</strong> = 1 Sucesso.</p>
+    <p><strong>3+ seis:</strong> Triunfo (efeito espetacular extra)</p>
+    <p><strong>0 sucessos + maioria de 1s:</strong> Calamidade</p>
+  </div>
+
+  <div class="box"><div class="box-t">Dificuldades</div>
+    <p>1 Trivial · 2 Fácil · 3 Média</p>
+    <p>4 Difícil · 5 Heroica · 6 Lendária · 7+ Impossível</p>
+  </div>
+
+  <div class="box"><div class="box-t">Pontos de Destino</div>
+    <p><strong>1 PD:</strong> Re-rolar dados que falharam</p>
+    <p><strong>1 PD:</strong> +2 dados antes de uma rolagem</p>
+    <p><strong>1 PD:</strong> Ativar Habilidade da Casa</p>
+    <p><strong>1 PD:</strong> Influenciar narrativa</p>
+    <p><strong>2 PD:</strong> Sobreviver à morte iminente</p>
+  </div>
+
+  <div class="box"><div class="box-t">Sequência de Combate</div>
+    <p><strong>Iniciativa:</strong> Agilidade + Vigilância</p>
+    <p><strong>Ataque:</strong> Atrib. + Combate</p>
+    <p><strong>Defesa:</strong> Agilidade + Combate + Escudo</p>
+    <p><strong>MS = Sucs. Ataque − Sucs. Defesa</strong></p>
+    <p><strong>Dano = Arma + MS − Armadura</strong></p>
+  </div>
+
+  <div class="box" style="grid-column:1/-1"><div class="box-t">Tabela de Dano</div>
+    <div class="tw"><table>
+      <thead><tr><th>Dano 0</th><th>Dano 1–2</th><th>Dano 3–4</th><th>Dano 5–6</th><th>Dano 7–8</th><th>Dano 9+</th></tr></thead>
+      <tbody><tr><td>Sem efeito</td><td>1 Leve</td><td>1 Grave + 1 Leve</td><td>2 Graves</td><td>1 Mortal + 1 Grave</td><td>2 Mortais</td></tr></tbody>
+    </table></div>
+  </div>
+
+  <div class="box" style="grid-column:1/-1"><div class="box-t">Modificadores Mais Comuns</div>
+    <div class="tw"><table>
+      <thead><tr><th>Situação</th><th>Efeito</th></tr></thead>
+      <tbody>
+        <tr><td>Alvo desavisado</td><td>Atacante +3 dados</td></tr>
+        <tr><td>Cobertura parcial</td><td>Defensor +2 dados</td></tr>
+        <tr><td>Escuridão total</td><td>−3 dados</td></tr>
+        <tr><td>Montado vs. a pé</td><td>Montado +2 dados</td></tr>
+        <tr><td>Ferimento Grave</td><td>−2 dados em físico</td></tr>
+        <tr><td>Múltiplos atacantes</td><td>Defensor −1 dado por atacante extra</td></tr>
+        <tr><td>Alvo no chão (prone)</td><td>+2 corpo a corpo, −2 a distância</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box"><div class="box-t">Ferimentos Rápido</div>
+    <p><strong>Leves:</strong> (Vigor+3) espaços → −1 dado físico cada</p>
+    <p><strong>Graves:</strong> (Vigor) espaços → −2 dados tudo cada</p>
+    <p><strong>Mortais:</strong> 3 espaços → Morrendo ao preencher todos</p>
+  </div>
+
+  <div class="box"><div class="box-t">Fórmulas Principais</div>
+    <p><strong>Resistência Social:</strong> Astúcia + Vontade + Status</p>
+    <p><strong>Compostura:</strong> igual à Vontade</p>
+    <p><strong>Iniciativa:</strong> Agilidade + Vigilância</p>
+    <p><strong>Morrendo:</strong> Vigor rodadas até morrer</p>
+    <p><strong>Cooperação:</strong> Líder rola + aliados +1 dado cada (máx. +3)</p>
+  </div>
+</div>
+
+<div class="sep">&#10022;</div>
+<div class="cit" style="font-size:1.15rem">
+  "O passado é imutável. O futuro é névoa.<br>
+  Apenas o presente está em suas mãos.<br>
+  Empunhe-o como uma espada."
+</div>
+<div style="text-align:center;margin-top:2.5rem;font-family:'Cinzel',serif;font-size:.78rem;color:#B8860B;letter-spacing:.18em;">
+  SANGUE &amp; FOGO · LIVRO DE REGRAS · FIM DO VOLUME I
+</div>
+</div>
+
+</div><!-- /livro -->
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
+EOF3
